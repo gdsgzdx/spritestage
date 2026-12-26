@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" role="img" aria-label="spritestage animated 2D pixel sprite sheet playground preview">
+  <defs>
+    <pattern id="chk" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#1f2937"/><rect x="10" y="10" width="10" height="10" fill="#1f2937"/>
+      <rect x="10" width="10" height="10" fill="#111827"/><rect y="10" width="10" height="10" fill="#111827"/>
+    </pattern>
+    <style>
+      .ui { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      @keyframes bounce {
+        0%,100% { transform: translate(0px, 6px) scale(1.08, 0.88); }
+        35%     { transform: translate(0px, -28px) scale(0.92, 1.12); }
+        60%     { transform: translate(0px, -34px) scale(0.96, 1.06); }
+        85%     { transform: translate(0px, 8px) scale(1.12, 0.84); }
+      }
+      @keyframes ghost {
+        0%,100% { transform: translate(0px, 2px) scale(1.04, 0.94); }
+        35%     { transform: translate(0px, -16px) scale(0.95, 1.08); }
+        60%     { transform: translate(0px, -28px) scale(0.94, 1.1); }
+        85%     { transform: translate(0px, -4px) scale(1.02, 0.96); }
+      }
+      @keyframes hl {
+        0%,16% { transform: translateX(0px); }
+        17%,33% { transform: translateX(68px); }
+        34%,50% { transform: translateX(136px); }
+        51%,66% { transform: translateX(204px); }
+        67%,83% { transform: translateX(272px); }
+        84%,100% { transform: translateX(340px); }
+      }
+      .slime { transform-origin: 185px 235px; animation: bounce 0.95s ease-in-out infinite; }
+      .onion { transform-origin: 185px 235px; opacity: 0.28; animation: ghost 0.95s ease-in-out infinite; }
+      .cursor-tile { animation: hl 0.95s steps(1) infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="390" rx="14" fill="#0d1117" stroke="#263042" stroke-width="1.5"/>
+  <!-- Header -->
+  <text x="24" y="36" class="ui" font-size="18" font-weight="700" fill="#e6edf3">spritestage</text>
+  <rect x="132" y="20" width="198" height="21" rx="10" fill="#1e293b"/>
+  <text x="231" y="34" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#38bdf8">OFFLINE 2D SPRITE PLAYGROUND</text>
+  <rect x="572" y="18" width="96" height="24" rx="7" fill="#0f2136" stroke="#38bdf8"/><text x="620" y="34" text-anchor="middle" class="ui" font-size="12" fill="#38bdf8">Slime Bounce</text>
+  <rect x="676" y="18" width="84" height="24" rx="7" fill="#161b22" stroke="#263042"/><text x="718" y="34" text-anchor="middle" class="ui" font-size="12" fill="#e6edf3">Knight Run</text>
+  <rect x="768" y="18" width="108" height="24" rx="7" fill="#161b22" stroke="#263042"/><text x="822" y="34" text-anchor="middle" class="ui" font-size="12" fill="#e6edf3">Fireball Cast</text>
+
+  <!-- Left stage panel -->
+  <rect x="24" y="56" width="330" height="310" rx="12" fill="#161b22" stroke="#263042"/>
+  <rect x="38" y="70" width="302" height="210" rx="9" fill="url(#chk)" stroke="#263042"/>
+  <rect x="48" y="80" width="166" height="22" rx="6" fill="rgba(13,17,23,0.82)"/>
+  <text x="56" y="95" class="mono" font-size="11" fill="#e6edf3">16x16 · 8 FPS · Onion Skin</text>
+
+  <!-- Shadow -->
+  <ellipse cx="188" cy="248" rx="46" ry="8" fill="rgba(0,0,0,0.42)"/>
+  <!-- Onion skin ghost -->
+  <g class="onion" shape-rendering="crispEdges">
+    <rect x="148" y="178" width="80" height="64" fill="#166534"/>
+    <rect x="156" y="186" width="64" height="48" fill="#22c55e"/>
+  </g>
+  <!-- Live animated pixel slime -->
+  <g class="slime" shape-rendering="crispEdges">
+    <rect x="148" y="178" width="80" height="64" fill="#166534"/>
+    <rect x="140" y="186" width="96" height="48" fill="#166534"/>
+    <rect x="148" y="186" width="80" height="48" fill="#22c55e"/>
+    <rect x="156" y="186" width="44" height="14" fill="#86efac"/>
+    <rect x="160" y="208" width="14" height="14" fill="#0f172a"/><rect x="160" y="208" width="6" height="6" fill="#ffffff"/>
+    <rect x="202" y="208" width="14" height="14" fill="#0f172a"/><rect x="202" y="208" width="6" height="6" fill="#ffffff"/>
+  </g>
+
+  <!-- Controls pills -->
+  <rect x="38" y="294" width="62" height="26" rx="7" fill="#0284c7"/><text x="69" y="311" text-anchor="middle" class="ui" font-size="12" font-weight="600" fill="#fff">Pause</text>
+  <rect x="108" y="294" width="54" height="26" rx="7" fill="#0d1117" stroke="#263042"/><text x="135" y="311" text-anchor="middle" class="ui" font-size="12" fill="#e6edf3">Loop</text>
+  <rect x="170" y="294" width="58" height="26" rx="7" fill="#0d1117" stroke="#263042"/><text x="199" y="311" text-anchor="middle" class="ui" font-size="12" fill="#e6edf3">Flip X</text>
+  <rect x="236" y="294" width="104" height="26" rx="7" fill="#0f2136" stroke="#38bdf8"/><text x="288" y="311" text-anchor="middle" class="ui" font-size="12" fill="#38bdf8">Onion Skin ON</text>
+  <text x="38" y="346" class="mono" font-size="11.5" fill="#8b949e">Cols: 6   Rows: 1   Zoom: 8x   Backdrop: Checker</text>
+
+  <!-- Right panel: Frame grid + CSS/JSON export -->
+  <rect x="370" y="56" width="506" height="310" rx="12" fill="#161b22" stroke="#263042"/>
+  <rect x="386" y="70" width="474" height="42" rx="9" fill="#0d1117" stroke="#263042" stroke-dasharray="5,4"/>
+  <text x="623" y="95" text-anchor="middle" class="ui" font-size="12.5" fill="#8b949e">Drag &amp; drop any local PNG / WebP sprite sheet here</text>
+
+  <text x="386" y="132" class="ui" font-size="13" font-weight="700" fill="#e6edf3">Sheet Frames</text>
+  <text x="480" y="132" class="ui" font-size="12" fill="#8b949e">(click any frame to toggle in loop)</text>
+
+  <!-- 6 frame tiles -->
+  <g transform="translate(386,144)">
+    <rect x="0" y="0" width="60" height="62" rx="6" fill="#0d1117" stroke="#263042"/><rect x="14" y="24" width="32" height="20" fill="#22c55e"/><text x="30" y="57" text-anchor="middle" class="mono" font-size="10" fill="#8b949e">#1</text>
+    <rect x="68" y="0" width="60" height="62" rx="6" fill="#0d1117" stroke="#263042"/><rect x="12" y="28" width="36" height="16" transform="translate(68,0)" fill="#22c55e"/><text x="98" y="57" text-anchor="middle" class="mono" font-size="10" fill="#8b949e">#2</text>
+    <rect x="136" y="0" width="60" height="62" rx="6" fill="#0d1117" stroke="#263042"/><rect x="18" y="12" width="24" height="26" transform="translate(136,0)" fill="#22c55e"/><text x="166" y="57" text-anchor="middle" class="mono" font-size="10" fill="#8b949e">#3</text>
+    <rect x="204" y="0" width="60" height="62" rx="6" fill="#0d1117" stroke="#263042"/><rect x="17" y="8" width="26" height="24" transform="translate(204,0)" fill="#22c55e"/><text x="234" y="57" text-anchor="middle" class="mono" font-size="10" fill="#8b949e">#4</text>
+    <rect x="272" y="0" width="60" height="62" rx="6" fill="#0d1117" stroke="#263042"/><rect x="15" y="18" width="30" height="22" transform="translate(272,0)" fill="#22c55e"/><text x="302" y="57" text-anchor="middle" class="mono" font-size="10" fill="#8b949e">#5</text>
+    <rect x="340" y="0" width="60" height="62" rx="6" fill="#0d1117" stroke="#263042"/><rect x="11" y="27" width="38" height="17" transform="translate(340,0)" fill="#22c55e"/><text x="370" y="57" text-anchor="middle" class="mono" font-size="10" fill="#8b949e">#6</text>
+    <rect class="cursor-tile" x="0" y="0" width="60" height="62" rx="6" fill="none" stroke="#4ade80" stroke-width="2.5"/>
+  </g>
+
+  <!-- Export buttons + code box -->
+  <rect x="386" y="220" width="146" height="26" rx="7" fill="#0f2136" stroke="#38bdf8"/><text x="459" y="237" text-anchor="middle" class="ui" font-size="12" fill="#38bdf8">Copy CSS @keyframes</text>
+  <rect x="540" y="220" width="124" height="26" rx="7" fill="#0d1117" stroke="#263042"/><text x="602" y="237" text-anchor="middle" class="ui" font-size="12" fill="#e6edf3">Copy JSON Atlas</text>
+  <text x="795" y="237" class="mono" font-size="11.5" fill="#4ade80">Copied CSS!</text>
+
+  <rect x="386" y="256" width="474" height="96" rx="8" fill="#0d1117" stroke="#263042"/>
+  <text x="398" y="276" class="mono" font-size="11.5" fill="#cbd5e1">.sprite-slime { width: 16px; height: 16px;</text>
+  <text x="398" y="294" class="mono" font-size="11.5" fill="#cbd5e1">  background: url("slime.png") 0 0 no-repeat;</text>
+  <text x="398" y="312" class="mono" font-size="11.5" fill="#38bdf8">  image-rendering: pixelated;</text>
+  <text x="398" y="330" class="mono" font-size="11.5" fill="#4ade80">  animation: play-slime 0.75s steps(6) infinite; }</text>
+</svg>
